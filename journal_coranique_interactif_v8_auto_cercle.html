@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ead0d2">
+<title>Mon Journal Coranique — Rose vintage</title>
+<style>
+:root{
+  --bg:#f8f1ef;
+  --paper:#fffdfb;
+  --ink:#57464a;
+  --muted:#8d777b;
+  --accent:#a76f7c;
+  --accent-dark:#855460;
+  --accent-soft:#f3e3e5;
+  --gold:#b58b72;
+  --line:#ead9d9;
+  --soft:#fcf6f4;
+  --danger:#a34f60;
+  --ok:#5e7d6b;
+  --shadow:0 10px 30px #78545b12;
+  --radius:19px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(circle at 8% 8%,#fff8f5 0,transparent 30%),radial-gradient(circle at 92% 15%,#f5e4e6 0,transparent 26%),var(--bg);
+  color:var(--ink);
+  font:15px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+.arabic-text{
+  font-family:'Scheherazade New','Amiri','Traditional Arabic',serif;
+  font-size:1.35em;
+  line-height:1.9;
+}
+
+/* Couverture */
+header{
+  min-height:86vh;
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+  padding:38px 18px;
+  color:#684e54;
+  background:linear-gradient(145deg,#f6e8e5,#ead0d2 55%,#f8efeb);
+}
+header:before,header:after{
+  content:"✿";
+  position:absolute;
+  color:#fff9f5;
+  font-size:clamp(110px,22vw,260px);
+  opacity:.48;
+  line-height:1;
+  pointer-events:none;
+}
+header:before{top:-30px;left:-30px;transform:rotate(-18deg)}
+header:after{bottom:-65px;right:-20px;transform:rotate(22deg)}
+.hero{
+  position:relative;
+  z-index:1;
+  max-width:780px;
+  width:min(100%,780px);
+  margin:auto;
+  text-align:center;
+  padding:clamp(28px,6vw,62px);
+  border:1px solid #fff9f4;
+  border-radius:48% 48% 22px 22px / 18% 18% 22px 22px;
+  background:#fffaf6d6;
+  backdrop-filter:blur(6px);
+  box-shadow:0 20px 60px #8d5d6518;
+  outline:1px solid #fff9f4;
+  outline-offset:8px;
+}
+.bism{font-size:28px;text-align:center;margin:0 0 16px;color:#9e6d79}
+.hero h1{
+  text-align:center;
+  font-family:'Palatino Linotype',Georgia,serif;
+  font-weight:500;
+  letter-spacing:.02em;
+  font-size:clamp(35px,7vw,62px);
+  line-height:1.08;
+  margin:0;
+  color:#815963;
+}
+.hero p{color:#856b71;margin:12px auto 0;max-width:620px}
+.hero .eyebrow{text-transform:uppercase;letter-spacing:.23em;font-size:11px;font-weight:800;color:#9e6d77}
+.coverline{height:1px;width:90px;background:#cda8a7;margin:22px auto}
+.covernote{font:italic 16px Georgia,serif;color:#8e7276!important}
+.cover-open{
+  margin-top:24px;
+  background:var(--accent);
+  color:#fff;
+  border-radius:99px;
+  padding:13px 26px;
+  box-shadow:0 7px 18px #a76f7c33;
+}
+.toolbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+
+/* Boutons & champs */
+button,.btn{
+  border:0;
+  border-radius:12px;
+  padding:10px 14px;
+  background:var(--accent);
+  color:#fff;
+  font-weight:650;
+  cursor:pointer;
+  font-size:14px;
+  transition:transform .15s,filter .15s,background .15s;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+button:hover,.btn:hover{filter:brightness(1.04);transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:3px solid #c997a2;
+  outline-offset:2px;
+}
+button.secondary{background:#f5e9e8;color:var(--ink)}
+button.outline{background:#fff8f5;color:#7e555f;border:1px solid #dcbfc1}
+button.danger{background:#f8e9e9;color:var(--danger)}
+button.sm{padding:6px 10px;font-size:12.5px;border-radius:9px}
+
+/* Structure principale */
+.shell{
+  max-width:1240px;
+  margin:26px auto;
+  padding:0 14px;
+  display:grid;
+  grid-template-columns:255px minmax(0,1fr);
+  gap:18px;
+}
+aside,.panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+aside{padding:14px;height:max-content;position:sticky;top:12px}
+.navtitle{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:800;padding:8px 10px}
+nav button{
+  display:flex;
+  width:100%;
+  text-align:left;
+  background:transparent;
+  color:var(--ink);
+  font-weight:600;
+  margin:2px 0;
+  padding:9px 11px;
+  border-radius:11px;
+}
+nav button.active,nav button:hover{
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  transform:none;
+}
+main{min-width:0}
+.panel{padding:clamp(18px,3vw,30px);margin-bottom:16px}
+h2{font:600 28px Georgia,serif;margin:0 0 6px;color:#875967}
+h3{font:600 19px Georgia,serif;margin:24px 0 10px;color:#875967}
+.lead{color:var(--muted);margin:0 0 18px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{
+  background:linear-gradient(145deg,#fff9f6,#f8ebea);
+  border:1px solid var(--line);
+  padding:15px;
+  border-radius:15px;
+}
+.stat b{display:block;font:600 26px Georgia,serif;color:var(--accent);margin-top:2px}
+.stat .sub{font-size:12px;color:var(--muted);margin-top:4px}
+
+label{display:block;font-size:13px;font-weight:750;margin:12px 0 5px;color:#5c484d}
+input,textarea,select{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #e4cfd0;
+  border-radius:11px;
+  background:#fffdfb;
+  color:var(--ink);
+  font:inherit;
+}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{
+  outline:3px solid #f1dfe1;
+  border-color:#bd8994;
+}
+.fieldrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+
+.progress{height:11px;background:#f2e5e4;border-radius:99px;overflow:hidden}
+.progress span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#c9949d,var(--accent));
+  width:0;
+  transition:width .25s ease;
+}
+
+.item{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 14px;
+  margin:10px 0;
+  background:#fffaf8;
+}
+.checkline{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-weight:500}
+.checkline input{width:auto;margin-top:4px;accent-color:var(--accent)}
+.muted{color:var(--muted);font-size:13px}
+.pill{
+  display:inline-block;
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  padding:3px 9px;
+  border-radius:99px;
+  font-size:12px;
+  font-weight:750;
+}
+.pill.ok{background:#e7f1eb;color:#3d624d}
+.pill.warn{background:#fdf0e4;color:#8a5628}
+
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px;align-items:center}
+.filterbar .chip{
+  background:#fff8f6;
+  color:var(--ink);
+  border:1px solid var(--line);
+  padding:6px 12px;
+  border-radius:99px;
+  font-size:12.5px;
+  font-weight:650;
+}
+.filterbar .chip.active{
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+}
+
+.surahrow{
+  display:grid;
+  grid-template-columns:42px minmax(130px,1.2fr) repeat(3,76px) minmax(130px,1fr);
+  gap:8px;
+  align-items:center;
+  padding:8px 6px;
+  border-bottom:1px solid var(--line);
+}
+.surahrow input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent);justify-self:center;cursor:pointer}
+.surahrow input[type="text"]{padding:5px 8px;font-size:12.5px;border-radius:8px}
+.surahhead{font-size:12px;color:var(--muted);font-weight:800;background:#fcf5f3;border-radius:10px}
+
+.hidden{display:none!important}
+.notice{
+  background:#fff5ee;
+  border:1px solid #ecd8cd;
+  padding:13px 15px;
+  border-radius:13px;
+  color:#6c524c;
+  font-size:14px;
+}
+.spot{
+  background:linear-gradient(135deg,#fff8f5,#f9ecec);
+  border:1px solid #e7d1d3;
+  border-radius:15px;
+  padding:15px;
+  margin-top:12px;
+}
+.entry{
+  border-left:4px solid #c99ba0;
+  padding:13px 16px;
+  margin:12px 0;
+  background:#fcf5f2;
+  border-radius:0 14px 14px 0;
+}
+.entry-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.entry h4{margin:0 0 6px;color:var(--accent-dark);font-size:16px}
+.entry p{margin:5px 0;white-space:pre-wrap}
+.entry-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+
+/* Styles dédiés à l'onglet Cercle */
+.circle-banner{
+  background:linear-gradient(135deg,#fff7f5,#f6e6e8);
+  border:1px solid #e6cbce;
+  border-radius:16px;
+  padding:16px 18px;
+  margin:12px 0 18px;
+}
+.link-box{
+  display:flex;
+  gap:8px;
+  align-items:stretch;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.link-box input{
+  flex:1 1 280px;
+  background:#fff;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px;
+}
+.member-card{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  border:1px solid var(--line);
+  background:#fffaf8;
+  border-radius:14px;
+  padding:12px 15px;
+  margin:10px 0;
+}
+.member-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.avatar-badge{
+  width:38px;height:38px;border-radius:99px;
+  background:var(--accent-soft);color:var(--accent-dark);
+  display:grid;place-items:center;font-weight:800;font-size:14px;
+}
+.guest-mode-strip{
+  background:#eef5f0;
+  border:1px solid #c9dfd1;
+  color:#355843;
+  padding:11px 15px;
+  border-radius:13px;
+  margin:14px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:13.5px;
+}
+.khatma-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(92px,1fr));
+  gap:8px;
+  margin-top:12px;
+}
+.juz-slot{
+  border:1px solid var(--line);
+  background:#fffdfb;
+  border-radius:12px;
+  padding:9px 8px;
+  text-align:center;
+  font-size:12.5px;
+  cursor:pointer;
+  transition:transform .12s,background .12s,border-color .12s;
+}
+.juz-slot:hover{transform:translateY(-1px);border-color:var(--accent)}
+.juz-slot.claimed{
+  background:#f3e3e5;
+  border-color:#cfa2ac;
+  color:var(--accent-dark);
+  font-weight:700;
+}
+.juz-slot.done{
+  background:#e7f1eb;
+  border-color:#9bc0aa;
+  color:#345743;
+  font-weight:700;
+}
+.challenge-box{
+  background:#fcf5f2;
+  border:1px dashed #d6b2b8;
+  border-radius:14px;
+  padding:14px 16px;
+  margin-top:12px;
+}
+
+/* Toast discret */
+.toast-wrap{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:999;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  max-width:380px;
+}
+.toast{
+  background:#4d3b40;
+  color:#fffaf8;
+  padding:11px 14px;
+  border-radius:13px;
+  box-shadow:0 12px 28px #33232738;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font-size:13.5px;
+}
+.toast button{padding:4px 9px;font-size:12px;border-radius:8px;background:#f3e3e5;color:#57464a}
+
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:24px 16px}
+
+@media(max-width:900px){
+  .grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .surahrow{grid-template-columns:36px minmax(115px,1fr) repeat(3,64px);gap:6px}
+  .surahrow .surah-note{grid-column:2 / -1}
+}
+@media(max-width:800px){
+  header{min-height:76vh}
+  .shell{grid-template-columns:1fr}
+  aside{position:static}
+  nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .navtitle{grid-column:1/-1}
+  .grid.three{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .fieldrow,.grid,.grid.three,.grid.four{grid-template-columns:1fr}
+  nav{grid-template-columns:1fr}
+  .panel{padding:16px}
+  .hero{border-radius:34px;padding:32px 20px}
+}
+@media print{
+  body{background:#fff}
+  .shell{display:block;max-width:none;margin:0}
+  aside,.toolbar,.actions,.no-print,.cover-open,.toast-wrap,.filterbar{display:none!important}
+  .panel{box-shadow:none;border:0;page-break-inside:avoid}
+  header{min-height:0;background:#fff;color:#684e54;padding:10px}
+  .hero{box-shadow:none;outline:0}
+  .hero p{color:#444}
+  main section{display:block!important}
+}
+
+.buddy-card{
+  border:1px solid var(--line);
+  background:#fffaf8;
+  border-radius:14px;
+  padding:12px 15px;
+  margin:10px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.mem-challenge-box{
+  background:linear-gradient(135deg,#fff8f5,#f7e8ea);
+  border:1px solid #e5c9ce;
+  border-radius:15px;
+  padding:15px 17px;
+  margin-top:12px;
+}
+.mem-check-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  background:#fffdfb;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:9px 13px;
+  margin-top:8px;
+}
+
+
+
+.simple-invite-box{
+  background:#fffdfb;
+  border:1px solid #dfb9c0;
+  border-radius:12px;
+  padding:12px 14px;
+  margin-top:12px;
+}
+.simple-invite-link{
+  display:inline-block;
+  margin-top:6px;
+  color:var(--accent-dark);
+  font-weight:700;
+  text-decoration:underline;
+  word-break:break-all;
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <p class="eyebrow">Mon carnet d’étude · édition rose vintage</p>
+    <p class="bism arabic-text" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <h1>Mon journal<br>coranique</h1>
+    <div class="coverline"></div>
+    <p>Lire avec attention · comprendre avec méthode · avancer avec constance</p>
+    <p class="covernote">Un doux espace pour nourrir ma relation au Coran, une page après l’autre.</p>
+    <button class="cover-open" type="button" onclick="document.querySelector('.shell').scrollIntoView({behavior:'smooth'})">Ouvrir mon journal　♡</button>
+    <div class="toolbar no-print">
+      <button class="outline" type="button" onclick="window.print()">Imprimer / PDF</button>
+      <button class="outline" type="button" onclick="exportData()">Exporter JSON</button>
+      <button class="outline" type="button" onclick="document.getElementById('importFile').click()">Importer</button>
+      <input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)">
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="no-print">
+    <div class="navtitle">Mon carnet rose</div>
+    <nav id="nav" aria-label="Sections du journal">
+      <button class="active" type="button" data-page="accueil">⌂ Tableau de bord</button>
+      <button type="button" data-page="seance">✎ Nouvelle séance</button>
+      <button type="button" data-page="historique">▤ Mes séances</button>
+      <button type="button" data-page="sourates">☾ Les 114 sourates</button>
+      <button type="button" data-page="passage">§ Étude d’un passage</button>
+      <button type="button" data-page="vocabulaire">ع Vocabulaire arabe</button>
+      <button type="button" data-page="themes">◇ Index des thèmes</button>
+      <button type="button" data-page="memorisation">♫ Mémorisation</button>
+      <button type="button" data-page="application">♡ Mise en pratique</button>
+      <button type="button" data-page="bilan">◎ Bilans</button>
+      <button type="button" data-page="questions">? Questions à vérifier</button>
+      <button type="button" data-page="invocations">♡ Mes invocations</button>
+      <button type="button" data-page="cercle">✿ Mon Cercle</button>
+      <button type="button" data-page="reglages">⚙ Objectifs &amp; données</button>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- TABLEAU DE BORD -->
+    <section id="page-accueil" class="panel">
+      <h2>Bienvenue dans ton journal</h2>
+      <p class="lead">Ton espace d’étude personnel. Tes notes sont enregistrées automatiquement dans ce navigateur.</p>
+
+      <div id="guestModeBanner" class="guest-mode-strip hidden">
+        <span><strong>Accès libre Cercle activé :</strong> tu utilises l’application de manière autonome dans ton propre navigateur, sans aucun accès au compte personnel ni au compte Gemini de l’hôte.</span>
+        <button type="button" class="secondary sm" onclick="showPage('cercle')">Voir mon Cercle</button>
+      </div>
+
+      <div class="grid four">
+        <div class="stat">
+          <span class="muted">Séances enregistrées</span>
+          <b id="statSessions">0</b>
+          <div class="sub" id="statWeekTime">0 min cette semaine</div>
+        </div>
+        <div class="stat">
+          <span class="muted">Sourates entamées</span>
+          <b id="statSurahs">0 / 114</b>
+          <div class="sub" id="statSurahsDetail">0 lues · 0 comprises · 0 révisées</div>
+        </div>
+        <div class="stat">
+          <span class="muted">Mots de vocabulaire</span>
+          <b id="statWords">0</b>
+          <div class="sub" id="statDuas">0 invocations · 0 à réviser</div>
+        </div>
+        <div class="stat">
+          <span class="muted">Constance</span>
+          <b id="statStreak">0 j</b>
+          <div class="sub" id="statWeeklyGoalSub">Objectif hebdo : non défini</div>
+        </div>
+      </div>
+
+      <h3>Progression des 114 sourates</h3>
+      <div class="progress"><span id="surahProgress"></span></div>
+      <p class="muted" id="surahProgressText">0 % des sourates ont au moins une étape cochée.</p>
+
+      <h3>Rappel du jour (tiré de ton carnet)</h3>
+      <div class="spot" id="dailySpot">
+        <p class="muted" style="margin:0">Ajoute des invocations, des mots ou des séances pour faire apparaître ici un rappel personnel.</p>
+      </div>
+      <div class="actions no-print" style="margin-top:10px">
+        <button type="button" class="secondary sm" onclick="pickRandomSpot()">Tirer un autre rappel</button>
+      </div>
+
+      <h3>Mon intention et mes objectifs</h3>
+      <div class="notice">Garde une distinction claire entre le texte du Coran, la traduction, l’explication des savants et tes réflexions personnelles. Pour toute question de croyance ou de droit religieux, vérifie auprès de sources savantes fiables.</div>
+      <div class="grid">
+        <div>
+          <label for="intention">Mon intention</label>
+          <textarea id="intention" data-setting placeholder="Pourquoi est-ce que je souhaite étudier le Coran ?"></textarea>
+        </div>
+        <div>
+          <label for="goal">Mon objectif actuel</label>
+          <textarea id="goal" data-setting placeholder="Ex. : étudier un passage par semaine et réviser régulièrement..."></textarea>
+        </div>
+      </div>
+
+      <h3>Raccourcis</h3>
+      <div class="actions no-print">
+        <button type="button" onclick="showPage('seance')">Commencer une séance</button>
+        <button type="button" class="secondary" onclick="showPage('sourates')">Suivre les sourates</button>
+        <button type="button" class="secondary" onclick="showPage('cercle')">Ouvrir mon Cercle</button>
+      </div>
+    </section>
+
+    <!-- NOUVELLE / ÉDITION SÉANCE -->
+    <section id="page-seance" class="panel hidden">
+      <h2 id="sessionFormTitle">Nouvelle séance d’étude</h2>
+      <p class="lead">Consigne chaque séance avec clarté pour suivre ton rythme et distinguer explication et réflexion.</p>
+      <form id="sessionForm">
+        <input type="hidden" name="editId">
+        <div class="fieldrow">
+          <div><label>Date</label><input type="date" name="date" required></div>
+          <div><label>Durée (minutes)</label><input type="number" name="duration" min="0" placeholder="30"></div>
+        </div>
+        <div class="fieldrow">
+          <div><label>Sourate</label><input name="surah" placeholder="Ex. : Al-Baqara"></div>
+          <div><label>Versets</label><input name="verses" placeholder="Ex. : 1–5"></div>
+        </div>
+        <label>Lecture : résumé fidèle du passage</label>
+        <textarea name="reading" placeholder="Que disent les versets ? Résume sans ajouter d'interprétation."></textarea>
+        <label>Traduction consultée et édition</label>
+        <input name="translation" placeholder="Nom du traducteur / édition / référence">
+        <label>Tafsir et explications des savants</label>
+        <textarea name="tafsir" placeholder="Auteur, ouvrage, volume/page, explication retenue..."></textarea>
+        <label>Vocabulaire et expressions nouvelles</label>
+        <textarea name="vocab" placeholder="Mot arabe — translittération — sens dans le contexte..."></textarea>
+        <label>Enseignements à retenir</label>
+        <textarea name="lessons" placeholder="Quels enseignements sont clairement établis par le passage et son tafsir ?"></textarea>
+        <label>Réflexion personnelle (à distinguer du tafsir)</label>
+        <textarea name="reflection" placeholder="Quelles réflexions ce passage suscite-t-il en moi ?"></textarea>
+        <label>Action concrète à mettre en pratique</label>
+        <textarea name="action" placeholder="Une action précise, réaliste et mesurable..."></textarea>
+        <label>Invocation personnelle</label>
+        <textarea name="dua" placeholder="Une invocation liée à ce que tu as étudié..."></textarea>
+        <label>Versets à mémoriser / réviser</label>
+        <input name="memorize" placeholder="Sourate et versets">
+        <div class="item">
+          <b>Étapes accomplies</b>
+          <div id="sessionChecks">
+            <label class="checkline"><input type="checkbox" name="read"> Lecture attentive</label>
+            <label class="checkline"><input type="checkbox" name="source"> Tafsir consulté</label>
+            <label class="checkline"><input type="checkbox" name="words"> Vocabulaire étudié</label>
+            <label class="checkline"><input type="checkbox" name="reflect"> Réflexion effectuée</label>
+            <label class="checkline"><input type="checkbox" name="revise"> Mémorisation / révision</label>
+            <label class="checkline"><input type="checkbox" name="apply"> Action choisie</label>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit">Enregistrer la séance</button>
+          <button type="button" class="secondary" onclick="cancelEdit('session')">Réinitialiser</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- HISTORIQUE -->
+    <section id="page-historique" class="panel hidden">
+      <h2>Mes séances enregistrées</h2>
+      <p class="lead">Recherche, modifie ou supprime une séance. Les entrées restent dans ce navigateur jusqu’à effacement des données.</p>
+      <input id="sessionSearch" placeholder="Rechercher une sourate, un thème, une date..." oninput="renderSessions()">
+      <div id="sessionList"></div>
+    </section>
+
+    <!-- 114 SOURATES -->
+    <section id="page-sourates" class="panel hidden">
+      <h2>Suivi des 114 sourates</h2>
+      <p class="lead">Coche séparément la lecture, la compréhension et la révision, et ajoute une note rapide si besoin.</p>
+      <input id="surahSearch" placeholder="Rechercher par numéro ou nom de sourate..." oninput="renderSurahs()">
+      <div class="filterbar no-print" id="surahFilters">
+        <button type="button" class="chip active" data-sfilter="all">Toutes (114)</button>
+        <button type="button" class="chip" data-sfilter="inprogress">En cours</button>
+        <button type="button" class="chip" data-sfilter="unstarted">Non commencées</button>
+        <button type="button" class="chip" data-sfilter="complete">3 étapes cochées</button>
+      </div>
+      <div class="surahrow surahhead">
+        <span>N°</span><span>Sourate</span><span>Lu</span><span>Compris</span><span>Révisé</span><span class="surah-note">Note</span>
+      </div>
+      <div id="surahList"></div>
+    </section>
+
+    <!-- ÉTUDE D'UN PASSAGE -->
+    <section id="page-passage" class="panel hidden">
+      <h2 id="passageFormTitle">Fiche d’étude d’un passage</h2>
+      <p class="lead">Approfondis un passage en séparant nettement l’explication des sources et ta méditation personnelle.</p>
+      <form id="passageForm">
+        <input type="hidden" name="editId">
+        <div class="fieldrow">
+          <div><label>Sourate et versets</label><input name="reference" required placeholder="Ex. : Al-Hujurat, 10–13"></div>
+          <div><label>Date</label><input name="date" type="date" required></div>
+        </div>
+        <label>Contexte et lien avec les versets voisins</label><textarea name="context"></textarea>
+        <label>Vocabulaire important</label><textarea name="words"></textarea>
+        <label>Explication du tafsir (avec références précises)</label><textarea name="explanation"></textarea>
+        <label>Enseignements explicitement soutenus par les sources</label><textarea name="teachings"></textarea>
+        <label>Réflexion personnelle (à part des sources)</label><textarea name="personal"></textarea>
+        <label>Questions à vérifier</label><textarea name="questions"></textarea>
+        <div class="actions">
+          <button type="submit">Enregistrer la fiche</button>
+          <button type="button" class="secondary" onclick="cancelEdit('passage')">Réinitialiser</button>
+        </div>
+      </form>
+      <div id="passageList"></div>
+    </section>
+
+    <!-- VOCABULAIRE -->
+    <section id="page-vocabulaire" class="panel hidden">
+      <h2 id="wordFormTitle">Mon vocabulaire coranique</h2>
+      <p class="lead">Conserve les mots avec leur contexte et leur référence plutôt qu’une traduction isolée.</p>
+      <form id="wordForm">
+        <input type="hidden" name="editId">
+        <div class="fieldrow">
+          <div><label>Mot en arabe</label><input class="arabic-text" name="arabic" lang="ar" dir="rtl" placeholder="الكلمة" required></div>
+          <div><label>Translittération</label><input name="translit" placeholder="Ex. : rahma"></div>
+        </div>
+        <label>Sens dans le passage étudié</label><input name="meaning" required>
+        <label>Racine / remarques (si vérifiées)</label><input name="root">
+        <label>Référence coranique</label><input name="reference" placeholder="Sourate:verset">
+        <div class="actions">
+          <button type="submit">Enregistrer le mot</button>
+          <button type="button" class="secondary" onclick="cancelEdit('word')">Réinitialiser</button>
+        </div>
+      </form>
+      <input id="wordSearch" style="margin-top:16px" placeholder="Filtrer par mot arabe, sens ou référence..." oninput="renderWords()">
+      <div id="wordList"></div>
+    </section>
+
+    <!-- THÈMES -->
+    <section id="page-themes" class="panel hidden">
+      <h2 id="themeFormTitle">Index des thèmes coraniques</h2>
+      <p class="lead">Rassemble les références de versets et tes notes de lecture par thème.</p>
+      <form id="themeForm">
+        <input type="hidden" name="editId">
+        <label>Thème</label><input name="theme" required placeholder="Ex. : patience, gratitude, justice...">
+        <label>Références coraniques</label><input name="refs" required placeholder="Ex. : 2:153 ; 3:200">
+        <label>Notes et sources consultées</label><textarea name="notes"></textarea>
+        <div class="actions">
+          <button type="submit">Enregistrer le thème</button>
+          <button type="button" class="secondary" onclick="cancelEdit('theme')">Réinitialiser</button>
+        </div>
+      </form>
+      <div id="themeList"></div>
+    </section>
+
+    <!-- MÉMORISATION -->
+    <section id="page-memorisation" class="panel hidden">
+      <h2 id="memorFormTitle">Plan de mémorisation</h2>
+      <p class="lead">Suis tes passages, planifie tes révisions espacées et note les points délicats de récitation.</p>
+      <form id="memorForm">
+        <input type="hidden" name="editId">
+        <div class="fieldrow">
+          <div><label>Sourate et versets</label><input name="reference" required placeholder="Ex. : Al-Mulk, 1–5"></div>
+          <div><label>Date de début</label><input name="start" type="date" required></div>
+        </div>
+        <div class="fieldrow">
+          <div>
+            <label>Prochaine révision</label>
+            <input name="next" type="date">
+            <div class="actions" style="margin-top:6px">
+              <button type="button" class="secondary sm" onclick="suggestRevision(1)">+1 j</button>
+              <button type="button" class="secondary sm" onclick="suggestRevision(3)">+3 j</button>
+              <button type="button" class="secondary sm" onclick="suggestRevision(7)">+7 j</button>
+              <button type="button" class="secondary sm" onclick="suggestRevision(14)">+14 j</button>
+            </div>
+          </div>
+          <div>
+            <label>État</label>
+            <select name="status">
+              <option>À commencer</option>
+              <option>En cours</option>
+              <option>À réviser</option>
+              <option>Acquis provisoirement</option>
+            </select>
+          </div>
+        </div>
+        <label>Difficultés / erreurs relevées</label><textarea name="notes"></textarea>
+        <div class="actions">
+          <button type="submit">Enregistrer le suivi</button>
+          <button type="button" class="secondary" onclick="cancelEdit('memor')">Réinitialiser</button>
+        </div>
+      </form>
+      <div id="memorList"></div>
+    </section>
+
+    <!-- MISE EN PRATIQUE -->
+    <section id="page-application" class="panel hidden">
+      <h2 id="actionFormTitle">Mise en pratique</h2>
+      <p class="lead">Transforme un enseignement compris en une action concrète et mesurable.</p>
+      <form id="actionForm">
+        <input type="hidden" name="editId">
+        <label>Enseignement et référence</label><input name="lesson" required>
+        <label>Action concrète</label><textarea name="action" required></textarea>
+        <div class="fieldrow">
+          <div><label>Échéance</label><input name="due" type="date"></div>
+          <div>
+            <label>État</label>
+            <select name="status">
+              <option>À faire</option>
+              <option>En cours</option>
+              <option>Accompli</option>
+              <option>À poursuivre</option>
+            </select>
+          </div>
+        </div>
+        <label>Bilan / difficultés</label><textarea name="notes"></textarea>
+        <div class="actions">
+          <button type="submit">Enregistrer l’engagement</button>
+          <button type="button" class="secondary" onclick="cancelEdit('action')">Réinitialiser</button>
+        </div>
+      </form>
+      <div id="actionList"></div>
+    </section>
+
+    <!-- BILANS -->
+    <section id="page-bilan" class="panel hidden">
+      <h2 id="reviewFormTitle">Bilans et constance</h2>
+      <p class="lead">Fais le point sur tes efforts, tes découvertes et ton prochain pas réaliste.</p>
+      <form id="reviewForm">
+        <input type="hidden" name="editId">
+        <div class="fieldrow">
+          <div><label>Période</label><input name="period" required placeholder="Semaine du… / mois de…"></div>
+          <div><label>Temps d’étude (minutes)</label><input name="time" type="number" min="0"></div>
+        </div>
+        <label>Ce que j’ai étudié et appris</label><textarea name="learned"></textarea>
+        <label>Ce qui reste à vérifier ou comprendre</label><textarea name="verify"></textarea>
+        <label>Révisions et actions accomplies</label><textarea name="done"></textarea>
+        <label>Mon prochain objectif réaliste</label><textarea name="next"></textarea>
+        <div class="actions">
+          <button type="submit">Enregistrer le bilan</button>
+          <button type="button" class="secondary" onclick="cancelEdit('review')">Réinitialiser</button>
+        </div>
+      </form>
+      <div id="reviewList"></div>
+    </section>
+
+    <!-- QUESTIONS -->
+    <section id="page-questions" class="panel hidden">
+      <h2 id="questionFormTitle">Questions à approfondir</h2>
+      <p class="lead">Note tes interrogations, les sources consultées et les réponses vérifiées auprès de personnes qualifiées.</p>
+      <form id="questionForm">
+        <input type="hidden" name="editId">
+        <label>Ma question</label><textarea name="question" required></textarea>
+        <label>Références déjà consultées</label><textarea name="sources"></textarea>
+        <label>Réponse vérifiée / personne qualifiée consultée</label><textarea name="answer"></textarea>
+        <div class="fieldrow">
+          <div>
+            <label>État</label>
+            <select name="status">
+              <option>À rechercher</option>
+              <option>En cours de vérification</option>
+              <option>Réponse trouvée — à confirmer</option>
+              <option>Éclaircie auprès d’une personne qualifiée</option>
+            </select>
+          </div>
+          <div><label>Date</label><input name="date" type="date"></div>
+        </div>
+        <div class="actions">
+          <button type="submit">Enregistrer la question</button>
+          <button type="button" class="secondary" onclick="cancelEdit('question')">Réinitialiser</button>
+        </div>
+      </form>
+      <div id="questionList"></div>
+    </section>
+
+    <!-- INVOCATIONS -->
+    <section id="page-invocations" class="panel hidden">
+      <h2 id="duaFormTitle">Mon carnet d’invocations</h2>
+      <p class="lead">Rassemble tes invocations en distinguant clairement les textes transmis et tes paroles personnelles.</p>
+      <div class="notice">Pour une invocation tirée du Coran ou de la Sunnah, note la référence exacte et vérifie l’orthographe et la traduction dans une source fiable.</div>
+      <form id="duaForm">
+        <input type="hidden" name="editId">
+        <div class="fieldrow">
+          <div>
+            <label>Type</label>
+            <select name="kind">
+              <option>Invocation coranique</option>
+              <option>Invocation personnelle</option>
+              <option>Invocation rapportée dans la Sunnah</option>
+            </select>
+          </div>
+          <div><label>Référence / source</label><input name="reference" placeholder="Ex. : Al-Baqara, 2:201"></div>
+        </div>
+        <label>Texte arabe (si applicable)</label>
+        <textarea class="arabic-text" name="arabic" lang="ar" dir="rtl" placeholder="النص العربي"></textarea>
+        <label>Translittération (facultatif)</label><input name="translit">
+        <label>Traduction / sens</label><textarea name="meaning" required></textarea>
+        <label>Quand et pourquoi la réciter ?</label><textarea name="when"></textarea>
+        <label>Notes personnelles</label><textarea name="notes"></textarea>
+        <div class="actions">
+          <button type="submit">Enregistrer l’invocation</button>
+          <button type="button" class="secondary" onclick="cancelEdit('dua')">Réinitialiser</button>
+        </div>
+      </form>
+      <div id="duaList"></div>
+    </section>
+
+    <!-- ONGLET CERCLE (GESTION AUTOMATISÉE + ACCÈS LIBRE) -->
+    <section id="page-cercle" class="panel hidden">
+      <h2>Mon Cercle d’étude <span class="pill ok" id="circleAutoBadge">Pilote automatique actif</span></h2>
+      <p class="lead">L’onglet Cercle se pilote <strong>automatiquement</strong> à partir de tes séances, tes sourates et ta mémorisation : répartition intelligente des 30 Juz, rotation hebdomadaire du défi, création automatique des binômes et alimentation du mur de pépites sans saisie manuelle.</p>
+
+      <div class="circle-banner" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <strong>Automatisme du Cercle :</strong> <span id="circleAutoSummary" class="muted">Synchronisation continue avec ton journal.</span>
+        </div>
+        <div class="actions" style="margin-top:0">
+          <button type="button" class="sm" onclick="runCircleAutomation(true)">Actualiser le cycle maintenant</button>
+          <button type="button" class="secondary sm" id="toggleAutoBtn" onclick="toggleCircleAutoMode()">Pause automatisme</button>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>Garantie d’indépendance &amp; confidentialité :</strong> ce fichier HTML fonctionne entièrement en local dans le navigateur. Le mode accès libre permet à un proche d’utiliser l’application dans son navigateur sans jamais accéder à ton compte Gemini ni à tes données privées.
+      </div>
+
+      <div class="grid four" style="margin-top:16px">
+        <div class="stat">
+          <span class="muted">Membres acceptés</span>
+          <b id="circleMemberCount">0</b>
+          <div class="sub" id="circleActiveInviteSub">Aucune invitation active</div>
+        </div>
+        <div class="stat">
+          <span class="muted">Khatma collective (30 Juz)</span>
+          <b id="circleJuzCount">0 / 30</b>
+          <div class="sub" id="circleJuzDetail">0 attribués · 0 lus</div>
+        </div>
+        <div class="stat">
+          <span class="muted">Pépites partagées</span>
+          <b id="circleGemsCount">0</b>
+          <div class="sub">Réflexions &amp; rappels du Cercle</div>
+        </div>
+        <div class="stat">
+          <span class="muted">Défi en cours</span>
+          <b id="circleChallengeStatus">Actif</b>
+          <div class="sub" id="circleChallengeGoal">Constance douce</div>
+        </div>
+      </div>
+
+      <!-- 1. LIEN DIRECT & ACCÈS MEMBRES SIMPLIFIÉ -->
+      <div class="circle-banner">
+        <h3 style="margin-top:0">1. Lien d’accès direct &amp; membres du Cercle</h3>
+        <p class="muted" style="margin:0 0 10px">Génère un lien simple qui ouvre directement l’application dans cet onglet en accès libre (sans compte Gemini de l’hôte), ou ajoute un membre directement.</p>
+
+        <div class="fieldrow">
+          <div>
+            <label for="inviteLabel">Nom du membre ou du cercle</label>
+            <input id="inviteLabel" placeholder="Ex. : Safia">
+          </div>
+          <div>
+            <label for="memberRole">Rôle</label>
+            <select id="memberRole">
+              <option value="Membre libre">Membre libre</option>
+              <option value="Binôme de révision">Binôme de révision</option>
+              <option value="Co-lecteur khatma">Co-lecteur khatma</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" onclick="generateCircleInviteLink()">Générer le lien d’accès</button>
+          <button type="button" class="secondary" onclick="quickAddMemberFromInvite()">Ajouter comme membre</button>
+        </div>
+
+        <div id="generatedLinkZone" class="simple-invite-box hidden">
+          <div class="muted">Accès direct dans cette page (aucune URL externe requise) :</div>
+          <div class="actions" style="margin-top:8px">
+            <button type="button" onclick="handleInviteLinkClick(event)">Ouvrir l’application en accès libre</button>
+            <button type="button" class="secondary" onclick="copyCircleInviteLink()">Copier le code d’accès</button>
+          </div>
+          <p class="muted" id="circleInviteStatusText" style="margin:8px 0 0"></p>
+          <input id="circleInviteUrl" type="text" readonly class="hidden">
+        </div>
+      </div>
+
+      <div id="circleMemberList"></div>
+
+      <!-- 3. INNOVATION A : KHATMA COLLECTIVE DES 30 JUZ -->
+      <h3>3. Khatma collective des 30 Juz (innovation Cercle)</h3>
+      <p class="lead" style="margin-bottom:8px">Clique sur un Juz pour l’attribuer à un membre du cercle ou basculer son état : <em>Libre → Attribué → Lu</em>.</p>
+      <div class="fieldrow" style="align-items:end">
+        <div>
+          <label for="khatmaAssignee">Attribuer les clics de Juz à</label>
+          <select id="khatmaAssignee"></select>
+        </div>
+        <div class="actions" style="margin-top:0">
+          <button type="button" class="secondary sm" onclick="resetKhatma()">Réinitialiser la khatma</button>
+        </div>
+      </div>
+      <div class="khatma-grid" id="khatmaGrid"></div>
+
+      <!-- 4. INNOVATION B : DÉFI DOUX & PASSAGE DU CERCLE -->
+      <h3>4. Défi &amp; passage commun du Cercle</h3>
+      <div class="challenge-box">
+        <div class="fieldrow">
+          <div>
+            <label for="circleNameInput">Nom du Cercle</label>
+            <input id="circleNameInput" placeholder="Ex. : Cercle Lumière & Constance">
+          </div>
+          <div>
+            <label for="circlePassageInput">Passage / thème commun de la semaine</label>
+            <input id="circlePassageInput" placeholder="Ex. : Sourate Ar-Rahman (1–13) · Gratitude">
+          </div>
+        </div>
+        <label for="circleChallengeInput">Défi doux collectif</label>
+        <input id="circleChallengeInput" placeholder="Ex. : Lire avec traduction chaque jour et noter une action concrète">
+        <div class="actions">
+          <button type="button" class="sm" onclick="saveCircleMeta()">Enregistrer le cap du Cercle</button>
+        </div>
+      </div>
+
+      <!-- 5. INNOVATION C : MUR DE PÉPITES & INVOCATIONS PARTAGÉES -->
+      <h3>5. Mur de pépites &amp; invocations partagées</h3>
+      <p class="lead" style="margin-bottom:8px">Partage un rappel, une réflexion ou une invocation à transmettre à ton cercle (sans jamais exposer le reste de ton journal privé).</p>
+      <form id="gemForm">
+        <div class="fieldrow">
+          <div>
+            <label for="gemAuthor">Signé par</label>
+            <input id="gemAuthor" name="author" required placeholder="Ex. : Moi / Prénom">
+          </div>
+          <div>
+            <label for="gemRef">Référence (sourate / verset)</label>
+            <input id="gemRef" name="reference" placeholder="Ex. : 2:286">
+          </div>
+        </div>
+        <label for="gemText">Pépite, rappel ou invocation à partager</label>
+        <textarea id="gemText" name="text" required placeholder="Écris ici un enseignement, une invocation ou une note à partager avec le Cercle..."></textarea>
+        <div class="actions">
+          <button type="submit">Publier sur le mur du Cercle</button>
+        </div>
+      </form>
+      <div id="circleGemList"></div>
+
+
+      <!-- 5B. INNOVATION E : BINÔMES DE RÉVISION -->
+      <h3>7. Binômes de révision du Cercle</h3>
+      <p class="lead" style="margin-bottom:8px">Associe deux membres (ou toi et un proche) pour réviser ensemble un passage ou une sourate et suivre l’avancement du binôme.</p>
+      <form id="buddyForm">
+        <div class="fieldrow">
+          <div>
+            <label for="buddyA">Membre A</label>
+            <input id="buddyA" name="personA" required placeholder="Ex. : Moi">
+          </div>
+          <div>
+            <label for="buddyB">Membre B</label>
+            <input id="buddyB" name="personB" required placeholder="Ex. : Safia">
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div>
+            <label for="buddyPassage">Passage / sourate à réviser ensemble</label>
+            <input id="buddyPassage" name="passage" required placeholder="Ex. : Sourate Al-Mulk (1–15)">
+          </div>
+          <div>
+            <label for="buddyCadence">Rythme convenu</label>
+            <input id="buddyCadence" name="cadence" placeholder="Ex. : 10 min chaque soir après Fajr">
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit">Créer le binôme</button>
+        </div>
+      </form>
+      <div id="circleBuddyList"></div>
+
+      <!-- 5C. INNOVATION F : DÉFI DE MÉMORISATION COLLECTIF -->
+      <h3>8. Défi de mémorisation collectif</h3>
+      <p class="lead" style="margin-bottom:8px">Fixe un extrait commun à mémoriser ou consolider ensemble, puis coche chaque participant au fur et à mesure.</p>
+      <div class="mem-challenge-box">
+        <div class="fieldrow">
+          <div>
+            <label for="memChallengePassage">Extrait cible du défi</label>
+            <input id="memChallengePassage" placeholder="Ex. : Sourate Al-Qadr (1–5) ou versets 2:285–286">
+          </div>
+          <div>
+            <label for="memChallengeTarget">Objectif / date cible</label>
+            <input id="memChallengeTarget" placeholder="Ex. : Récitation fluide avant vendredi">
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="sm" onclick="saveMemChallenge()">Mettre à jour le défi mémorisation</button>
+          <button type="button" class="secondary sm" onclick="addMemParticipant()">+ Ajouter un participant</button>
+        </div>
+        <div id="memParticipantsList" style="margin-top:10px"></div>
+      </div>
+
+      <!-- 6. INNOVATION D : VALISE DE BIENVENUE (EXPORT/IMPORT SÉCURISÉ POUR INVITÉS) -->
+      <h3>6. Valise de bienvenue sans données privées</h3>
+      <p class="lead" style="margin-bottom:8px">Exporte uniquement le cadre du Cercle (membres, répartition des Juz, défi et mur partagé) — <strong>zéro donnée personnelle de ton journal</strong> — pour la passer à un proche qui utilise l’application hors ligne.</p>
+      <div class="actions">
+        <button type="button" class="secondary sm" onclick="exportCirclePack()">Exporter la valise Cercle (.json)</button>
+        <button type="button" class="secondary sm" onclick="document.getElementById('importCircleFile').click()">Importer une valise Cercle</button>
+        <input id="importCircleFile" type="file" accept="application/json" hidden onchange="importCirclePack(event)">
+      </div>
+    </section>
+
+    <!-- RÉGLAGES -->
+    <section id="page-reglages" class="panel hidden">
+      <h2>Mes objectifs &amp; mes données</h2>
+      <p class="lead">Ajuste ton rythme et conserve des sauvegardes régulières de ton carnet.</p>
+      <label for="dailyGoal">Temps d’étude souhaité par jour (minutes)</label>
+      <input type="number" min="1" id="dailyGoal" data-setting placeholder="Ex. : 20">
+      <label for="weeklyGoal">Nombre de séances par semaine</label>
+      <input type="number" min="1" max="7" id="weeklyGoal" data-setting placeholder="Ex. : 5">
+      <label for="translationSetting">Traduction / édition utilisée</label>
+      <input id="translationSetting" data-setting placeholder="À compléter">
+      <label for="tafsirSetting">Ouvrages de tafsir de référence</label>
+      <textarea id="tafsirSetting" data-setting></textarea>
+
+      <div class="notice" style="margin-top:16px">
+        Les données sont stockées localement dans ce navigateur. Elles ne se synchronisent pas automatiquement entre appareils : exporte un fichier JSON de temps en temps.
+      </div>
+      <div class="actions">
+        <button type="button" onclick="exportData()">Télécharger une sauvegarde JSON</button>
+        <button type="button" class="secondary" onclick="window.print()">Imprimer le carnet</button>
+        <button type="button" class="danger" onclick="clearAll()">Effacer toutes mes données</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<footer>Mon journal coranique · Outil personnel d’organisation et d’étude · Vérifie les références religieuses auprès de sources fiables.</footer>
+
+<script>
+const KEY='journalCoraniqueInteractif_v2';
+const LEGACY_KEY='journalCoraniqueInteractif_v1';
+const surahNames=['Al-Fatiha','Al-Baqara','Al-Imran','An-Nisa','Al-Ma’ida','Al-An’am','Al-A’raf','Al-Anfal','At-Tawba','Yunus','Hud','Yusuf','Ar-Ra’d','Ibrahim','Al-Hijr','An-Nahl','Al-Isra','Al-Kahf','Maryam','Ta-Ha','Al-Anbiya','Al-Hajj','Al-Mu’minun','An-Nur','Al-Furqan','Ash-Shu’ara','An-Naml','Al-Qasas','Al-Ankabut','Ar-Rum','Luqman','As-Sajda','Al-Ahzab','Saba','Fatir','Ya-Sin','As-Saffat','Sad','Az-Zumar','Ghafir','Fussilat','Ash-Shura','Az-Zukhruf','Ad-Dukhan','Al-Jathiya','Al-Ahqaf','Muhammad','Al-Fath','Al-Hujurat','Qaf','Adh-Dhariyat','At-Tur','An-Najm','Al-Qamar','Ar-Rahman','Al-Waqi’a','Al-Hadid','Al-Mujadila','Al-Hashr','Al-Mumtahana','As-Saff','Al-Jumu’a','Al-Munafiqun','At-Taghabun','At-Talaq','At-Tahrim','Al-Mulk','Al-Qalam','Al-Haqqa','Al-Ma’arij','Nuh','Al-Jinn','Al-Muzzammil','Al-Muddaththir','Al-Qiyama','Al-Insan','Al-Mursalat','An-Naba','An-Nazi’at','Abasa','At-Takwir','Al-Infitar','Al-Mutaffifin','Al-Inshiqaq','Al-Buruj','At-Tariq','Al-A’la','Al-Ghashiya','Al-Fajr','Al-Balad','Ash-Shams','Al-Layl','Ad-Duha','Ash-Sharh','At-Tin','Al-Alaq','Al-Qadr','Al-Bayyina','Az-Zalzala','Al-Adiyat','Al-Qari’a','At-Takathur','Al-Asr','Al-Humaza','Al-Fil','Quraysh','Al-Ma’un','Al-Kawthar','Al-Kafirun','An-Nasr','Al-Masad','Al-Ikhlas','Al-Falaq','An-Nas'];
+
+const defaultCircle=()=>({
+  name:'Mon Cercle d’étude',
+  passage:'',
+  challenge:'Lire avec traduction et noter une action concrète',
+  autoMode:true,
+  lastAutoWeek:'',
+  invite:null,
+  members:[
+    {id:1,name:'Moi',role:'Organisateur · Auto',note:'Synchronisé avec le journal',viaLink:false,joinedAt:todayISO()}
+  ],
+  juz:{},
+  gems:[],
+  buddies:[],
+  memChallenge:{
+    passage:'Sourate Al-Mulk · Versets 1–5',
+    target:'Récitation posée et révision partagée cette semaine',
+    participants:[
+      {id:1,name:'Moi',done:false}
+    ]
+  }
+});
+
+const blank=()=>({
+  sessions:[],
+  surahs:{},
+  passages:[],
+  words:[],
+  themes:[],
+  memor:[],
+  actions:[],
+  reviews:[],
+  questions:[],
+  duas:[],
+  circle:defaultCircle(),
+  settings:{}
+});
+
+let memoryStore=null;
+let surahFilter='all';
+let lastDeleted=null;
+let guestAccessActive=false;
+
+function todayISO(){
+  const d=new Date();
+  const off=d.getTimezoneOffset();
+  return new Date(d.getTime()-off*60000).toISOString().slice(0,10);
+}
+
+function normalizeDb(rawObj){
+  const base=blank();
+  const merged={...base,...(rawObj||{})};
+  merged.circle={...defaultCircle(),...(rawObj&&rawObj.circle?rawObj.circle:{})};
+  merged.circle.members=Array.isArray(merged.circle.members)?merged.circle.members:[];
+  merged.circle.juz=(merged.circle.juz && typeof merged.circle.juz==='object')?merged.circle.juz:{};
+  merged.circle.gems=Array.isArray(merged.circle.gems)?merged.circle.gems:[];
+  merged.circle.buddies=Array.isArray(merged.circle.buddies)?merged.circle.buddies:[];
+  const mc=merged.circle.memChallenge||{};
+  merged.circle.memChallenge={
+    passage:mc.passage||'Sourate Al-Mulk · Versets 1–5',
+    target:mc.target||'Récitation posée et révision partagée cette semaine',
+    participants:Array.isArray(mc.participants)?mc.participants:[{id:1,name:'Moi',done:false}]
+  };
+  merged.settings={...base.settings,...(rawObj&&rawObj.settings?rawObj.settings:{})};
+  return merged;
+}
+
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY)||localStorage.getItem(LEGACY_KEY);
+    return raw?normalizeDb(JSON.parse(raw)):blank();
+  }catch(e){
+    return memoryStore?normalizeDb(memoryStore):blank();
+  }
+}
+
+let isAutoRunning=false;
+function save(){
+  memoryStore=db;
+  if(!isAutoRunning && db && db.circle && db.circle.autoMode){
+    isAutoRunning=true;
+    try{runCircleAutomation(false);}finally{isAutoRunning=false;}
+  }
+  try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
+  updateStats();
+  updateCircleStats();
+}
+
+let db=load();
+
+function esc(s){
+  return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function toast(msg,undoFn=null){
+  const wrap=document.getElementById('toastWrap');
+  const el=document.createElement('div');
+  el.className='toast';
+  el.innerHTML=`<span>${esc(msg)}</span>`;
+  if(undoFn){
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.textContent='Annuler';
+    btn.onclick=()=>{undoFn();el.remove()};
+    el.appendChild(btn);
+  }
+  wrap.appendChild(el);
+  setTimeout(()=>{el.remove()},4400);
+}
+
+function showPage(name){
+  document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));
+  const target=document.getElementById('page-'+name);
+  if(target)target.classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+  const renders={
+    historique:renderSessions,
+    sourates:renderSurahs,
+    passage:renderPassages,
+    vocabulaire:renderWords,
+    themes:renderThemes,
+    memorisation:renderMemor,
+    application:renderActions,
+    bilan:renderReviews,
+    questions:renderQuestions,
+    invocations:renderDuas,
+    cercle:renderCircleTab
+  };
+  if(renders[name])renders[name]();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+function resetDefaultDates(){
+  document.querySelectorAll('form').forEach(f=>{
+    if(f.elements.date && !f.elements.date.value)f.elements.date.value=todayISO();
+    if(f.elements.start && !f.elements.start.value)f.elements.start.value=todayISO();
+  });
+}
+
+function formObj(form){
+  const obj=Object.fromEntries(new FormData(form).entries());
+  obj.checks=[...form.querySelectorAll('input[type="checkbox"]')].map(x=>x.checked);
+  return obj;
+}
+
+const formConfig={
+  session:{formId:'sessionForm',key:'sessions',titleId:'sessionFormTitle',createTitle:'Nouvelle séance d’étude',editTitle:'Modifier la séance',render:renderSessions},
+  passage:{formId:'passageForm',key:'passages',titleId:'passageFormTitle',createTitle:'Fiche d’étude d’un passage',editTitle:'Modifier la fiche',render:renderPassages},
+  word:{formId:'wordForm',key:'words',titleId:'wordFormTitle',createTitle:'Mon vocabulaire coranique',editTitle:'Modifier le mot',render:renderWords},
+  theme:{formId:'themeForm',key:'themes',titleId:'themeFormTitle',createTitle:'Index des thèmes coraniques',editTitle:'Modifier le thème',render:renderThemes},
+  memor:{formId:'memorForm',key:'memor',titleId:'memorFormTitle',createTitle:'Plan de mémorisation',editTitle:'Modifier le suivi',render:renderMemor},
+  action:{formId:'actionForm',key:'actions',titleId:'actionFormTitle',createTitle:'Mise en pratique',editTitle:'Modifier l’engagement',render:renderActions},
+  review:{formId:'reviewForm',key:'reviews',titleId:'reviewFormTitle',createTitle:'Bilans et constance',editTitle:'Modifier le bilan',render:renderReviews},
+  question:{formId:'questionForm',key:'questions',titleId:'questionFormTitle',createTitle:'Questions à approfondir',editTitle:'Modifier la question',render:renderQuestions},
+  dua:{formId:'duaForm',key:'duas',titleId:'duaFormTitle',createTitle:'Mon carnet d’invocations',editTitle:'Modifier l’invocation',render:renderDuas}
+};
+
+function cancelEdit(type){
+  const cfg=formConfig[type];
+  if(!cfg)return;
+  const f=document.getElementById(cfg.formId);
+  f.reset();
+  if(f.elements.editId)f.elements.editId.value='';
+  document.getElementById(cfg.titleId).textContent=cfg.createTitle;
+  resetDefaultDates();
+}
+
+function startEdit(type,id){
+  const cfg=formConfig[type];
+  if(!cfg)return;
+  const item=db[cfg.key].find(x=>x.id===id);
+  if(!item)return;
+  const pageMap={session:'seance',passage:'passage',word:'vocabulaire',theme:'themes',memor:'memorisation',action:'application',review:'bilan',question:'questions',dua:'invocations'};
+  showPage(pageMap[type]);
+  const f=document.getElementById(cfg.formId);
+  f.reset();
+  Object.entries(item).forEach(([k,v])=>{
+    if(f.elements[k] && k!=='checks')f.elements[k].value=v??'';
+  });
+  if(f.elements.editId)f.elements.editId.value=String(item.id);
+  const cbs=[...f.querySelectorAll('input[type="checkbox"]')];
+  if(Array.isArray(item.checks))cbs.forEach((cb,idx)=>cb.checked=Boolean(item.checks[idx]));
+  document.getElementById(cfg.titleId).textContent=cfg.editTitle;
+  f.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+Object.entries(formConfig).forEach(([type,cfg])=>{
+  document.getElementById(cfg.formId).addEventListener('submit',e=>{
+    e.preventDefault();
+    const f=e.currentTarget;
+    const d=formObj(f);
+    const editId=Number(d.editId||0);
+    delete d.editId;
+    if(editId){
+      const idx=db[cfg.key].findIndex(x=>x.id===editId);
+      if(idx!==-1){
+        db[cfg.key][idx]={...db[cfg.key][idx],...d,id:editId};
+      }
+      toast('Entrée mise à jour.');
+    }else{
+      db[cfg.key].unshift({id:Date.now(),...d});
+      toast('Enregistré dans ton journal.');
+    }
+    save();
+    cancelEdit(type);
+    cfg.render();
+  });
+});
+
+function removeItem(key,id){
+  const idx=db[key].findIndex(x=>x.id===id);
+  if(idx===-1)return;
+  const [removed]=db[key].splice(idx,1);
+  lastDeleted={key,removed,idx};
+  save();
+  const renderMap={sessions:renderSessions,passages:renderPassages,words:renderWords,themes:renderThemes,memor:renderMemor,actions:renderActions,reviews:renderReviews,questions:renderQuestions,duas:renderDuas};
+  if(renderMap[key])renderMap[key]();
+  toast('Entrée supprimée.',()=>{
+    if(!lastDeleted)return;
+    db[lastDeleted.key].splice(lastDeleted.idx,0,lastDeleted.removed);
+    save();
+    if(renderMap[lastDeleted.key])renderMap[lastDeleted.key]();
+    lastDeleted=null;
+  });
+}
+
+function cardList(items,fields,key,container,editType){
+  const el=document.getElementById(container);
+  if(!items.length){
+    el.innerHTML='<p class="muted" style="margin-top:14px">Aucune entrée pour le moment.</p>';
+    return;
+  }
+  el.innerHTML=items.map(x=>{
+    const badge=fields.badge?` <span class="pill ${fields.badgeClass?fields.badgeClass(x):''}">${esc(fields.badge(x))}</span>`:'';
+    const bodyHtml=fields.body(x).map(y=>{
+      if(!y)return '';
+      if(typeof y==='object' && y.arabic)return `<p class="arabic-text" lang="ar" dir="rtl">${esc(y.arabic)}</p>`;
+      return `<p>${esc(y)}</p>`;
+    }).join('');
+    return `<article class="entry">
+      <div class="entry-top"><h4>${esc(fields.title(x))}</h4>${badge}</div>
+      ${bodyHtml}
+      <div class="entry-actions no-print">
+        ${editType?`<button type="button" class="secondary sm" onclick="startEdit('${editType}',${x.id})">Modifier</button>`:''}
+        <button type="button" class="danger sm" onclick="removeItem('${key}',${x.id})">Supprimer</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function suggestRevision(days){
+  const form=document.getElementById('memorForm');
+  const base=form.elements.start.value?new Date(form.elements.start.value+'T12:00:00'):new Date();
+  base.setDate(base.getDate()+days);
+  const off=base.getTimezoneOffset();
+  form.elements.next.value=new Date(base.getTime()-off*60000).toISOString().slice(0,10);
+}
+
+function renderSessions(){
+  const q=(document.getElementById('sessionSearch')?.value||'').toLowerCase();
+  const a=db.sessions.filter(x=>JSON.stringify(x).toLowerCase().includes(q));
+  cardList(a,{
+    title:x=>`${x.date||''} · ${x.surah||'Sourate non précisée'} ${x.verses||''}`,
+    badge:x=>x.duration?`${x.duration} min`:'Séance',
+    body:x=>[
+      x.reading,
+      x.translation&&'Traduction : '+x.translation,
+      x.tafsir&&'Tafsir : '+x.tafsir,
+      x.lessons&&'Enseignements : '+x.lessons,
+      x.reflection&&'Réflexion personnelle : '+x.reflection,
+      x.action&&'Action : '+x.action
+    ]
+  },'sessions','sessionList','session');
+}
+
+document.querySelectorAll('#surahFilters .chip').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#surahFilters .chip').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    surahFilter=btn.dataset.sfilter;
+    renderSurahs();
+  });
+});
+
+function renderSurahs(){
+  const q=(document.getElementById('surahSearch')?.value||'').trim().toLowerCase();
+  const rows=surahNames.map((n,i)=>({n,i:i+1,s:db.surahs[i+1]||{}})).filter(x=>{
+    const matchQ=!q || x.n.toLowerCase().includes(q) || String(x.i)===q || (x.s.note||'').toLowerCase().includes(q);
+    if(!matchQ)return false;
+    const count=[x.s.read,x.s.understood,x.s.reviewed].filter(Boolean).length;
+    if(surahFilter==='inprogress')return count>0 && count<3;
+    if(surahFilter==='unstarted')return count===0;
+    if(surahFilter==='complete')return count===3;
+    return true;
+  });
+  document.getElementById('surahList').innerHTML=rows.length?rows.map(x=>{
+    const labels={read:'Lu',understood:'Compris',reviewed:'Révisé'};
+    return `<div class="surahrow">
+      <span>${x.i}</span>
+      <span>${esc(x.n)}</span>
+      ${['read','understood','reviewed'].map(k=>`<input aria-label="${labels[k]} ${x.n}" type="checkbox" ${x.s[k]?'checked':''} onchange="setSurah(${x.i},'${k}',this.checked)">`).join('')}
+      <input class="surah-note" type="text" value="${esc(x.s.note||'')}" placeholder="Note…" aria-label="Note pour ${x.n}" onchange="setSurah(${x.i},'note',this.value)">
+    </div>`;
+  }).join(''):'<p class="muted" style="margin-top:14px">Aucune sourate ne correspond à ce filtre.</p>';
+}
+
+function setSurah(i,k,v){
+  db.surahs[i]={...(db.surahs[i]||{}),[k]:v};
+  save();
+}
+
+function renderPassages(){
+  cardList(db.passages,{
+    title:x=>`${x.reference} · ${x.date}`,
+    body:x=>[
+      x.context&&'Contexte : '+x.context,
+      x.words&&'Vocabulaire : '+x.words,
+      x.explanation&&'Tafsir : '+x.explanation,
+      x.teachings&&'Enseignements : '+x.teachings,
+      x.personal&&'Réflexion personnelle : '+x.personal,
+      x.questions&&'À vérifier : '+x.questions
+    ]
+  },'passages','passageList','passage');
+}
+
+function renderWords(){
+  const q=(document.getElementById('wordSearch')?.value||'').toLowerCase();
+  const items=db.words.filter(x=>!q || JSON.stringify(x).toLowerCase().includes(q));
+  cardList(items,{
+    title:x=>`${x.arabic} · ${x.translit||'sans translittération'}`,
+    badge:x=>x.reference||'Référence libre',
+    body:x=>[x.meaning,x.root&&'Racine / remarques : '+x.root]
+  },'words','wordList','word');
+}
+
+function renderThemes(){
+  cardList(db.themes,{
+    title:x=>x.theme,
+    body:x=>[x.refs&&'Références : '+x.refs,x.notes]
+  },'themes','themeList','theme');
+}
+
+function renderMemor(){
+  cardList(db.memor,{
+    title:x=>x.reference,
+    badge:x=>x.status,
+    badgeClass:x=>x.status==='Acquis provisoirement'?'ok':(x.status==='À réviser'?'warn':''),
+    body:x=>['Début : '+x.start,'Prochaine révision : '+(x.next||'Non définie'),x.notes]
+  },'memor','memorList','memor');
+}
+
+function renderActions(){
+  cardList(db.actions,{
+    title:x=>x.lesson,
+    badge:x=>x.status,
+    badgeClass:x=>x.status==='Accompli'?'ok':'',
+    body:x=>[x.action,'Échéance : '+(x.due||'Non définie'),x.notes]
+  },'actions','actionList','action');
+}
+
+function renderReviews(){
+  cardList(db.reviews,{
+    title:x=>x.period,
+    badge:x=>`${x.time||0} min`,
+    body:x=>[
+      x.learned&&'Appris : '+x.learned,
+      x.verify&&'À vérifier : '+x.verify,
+      x.done&&'Accompli : '+x.done,
+      x.next&&'Prochain objectif : '+x.next
+    ]
+  },'reviews','reviewList','review');
+}
+
+function renderQuestions(){
+  cardList(db.questions,{
+    title:x=>x.question,
+    badge:x=>x.status,
+    body:x=>[
+      x.date&&'Date : '+x.date,
+      x.sources&&'Sources consultées : '+x.sources,
+      x.answer&&'Réponse / vérification : '+x.answer
+    ]
+  },'questions','questionList','question');
+}
+
+function renderDuas(){
+  cardList(db.duas,{
+    title:x=>`${x.kind} · ${x.reference||'Sans référence'}`,
+    body:x=>[
+      x.arabic?{arabic:x.arabic}:'',
+      x.translit&&'Translittération : '+x.translit,
+      x.meaning,
+      x.when&&'Quand / pourquoi : '+x.when,
+      x.notes
+    ]
+  },'duas','duaList','dua');
+}
+
+/* ==================== ONGLET CERCLE : LIEN D'ACCÈS LIBRE & INNOVATIONS ==================== */
+function encodeBase64Url(str){
+  const bytes=new TextEncoder().encode(str);
+  let bin='';
+  for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
+function decodeBase64Url(b64){
+  const pad=b64.replace(/-/g,'+').replace(/_/g,'/');
+  const padded=pad+'='.repeat((4-pad.length%4)%4);
+  const bin=atob(padded);
+  const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function activateFreeAccessToApp(memberName,role){
+  guestAccessActive=true;
+  const banner=document.getElementById('guestModeBanner');
+  if(banner)banner.classList.remove('hidden');
+  const cleanName=(memberName||'').trim()||'Invité(e)';
+  const already=db.circle.members.some(m=>m.name===cleanName && m.viaLink);
+  if(!already){
+    db.circle.members.unshift({
+      id:Date.now()+Math.floor(Math.random()*99),
+      name:cleanName,
+      role:role||'Membre libre',
+      note:'Accès direct',
+      viaLink:true,
+      joinedAt:todayISO()
+    });
+  }
+  save();
+  showPage('accueil');
+  toast('Accès libre ouvert dans l’application.');
+}
+
+let pendingInviteInfo={name:'Invité(e)',role:'Membre libre'};
+
+function generateCircleInviteLink(){
+  const label=(document.getElementById('inviteLabel')?.value||'').trim()||'Invité(e)';
+  const role=document.getElementById('memberRole')?.value||'Membre libre';
+  pendingInviteInfo={name:label,role};
+  const code='ACCES-'+encodeBase64Url(JSON.stringify(pendingInviteInfo));
+
+  db.circle.invite={label,role,active:true};
+  save();
+
+  const zone=document.getElementById('generatedLinkZone');
+  const input=document.getElementById('circleInviteUrl');
+  const statusEl=document.getElementById('circleInviteStatusText');
+  zone.classList.remove('hidden');
+  if(input)input.value=code;
+  if(statusEl){
+    statusEl.textContent=`Accès prêt pour ${label} (${role}). Clique sur « Ouvrir l’application en accès libre » ci-dessus.`;
+  }
+  toast('Accès prêt.');
+}
+
+function handleInviteLinkClick(ev){
+  if(ev)ev.preventDefault();
+  const label=(document.getElementById('inviteLabel')?.value||'').trim()||pendingInviteInfo.name||'Invité(e)';
+  const role=document.getElementById('memberRole')?.value||pendingInviteInfo.role||'Membre libre';
+  activateFreeAccessToApp(label,role);
+}
+
+function quickAddMemberFromInvite(){
+  const name=(document.getElementById('inviteLabel')?.value||'').trim();
+  const role=document.getElementById('memberRole')?.value||'Membre libre';
+  if(!name){
+    toast('Saisis un nom d’abord.');
+    return;
+  }
+  db.circle.members.unshift({
+    id:Date.now(),
+    name,
+    role,
+    note:'',
+    viaLink:false,
+    joinedAt:todayISO()
+  });
+  save();
+  renderCircleTab();
+  toast('Membre ajouté.');
+}
+
+function copyCircleInviteLink(){
+  const input=document.getElementById('circleInviteUrl');
+  if(!input||!input.value)return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(input.value).then(()=>toast('Lien copié.')).catch(()=>{
+      input.select();document.execCommand('copy');toast('Lien copié.');
+    });
+  }else{
+    input.select();document.execCommand('copy');toast('Lien copié.');
+  }
+}
+
+function removeCircleMember(id){
+  db.circle.members=db.circle.members.filter(m=>m.id!==id);
+  save();
+  renderCircleTab();
+  toast('Membre retiré.');
+}
+
+function checkIncomingInviteHash(){
+  const h=window.location.hash||'';
+  const m=h.match(/acces-libre=([^&]+)/);
+  if(!m)return;
+  try{
+    const info=JSON.parse(decodeURIComponent(m[1]));
+    activateFreeAccessToApp(info.name,info.role);
+  }catch(e){}
+}
+window.addEventListener('hashchange',checkIncomingInviteHash);
+
+function renderJuzGrid(){
+  const grid=document.getElementById('khatmaGrid');
+  if(!grid)return;
+  const select=document.getElementById('khatmaAssignee');
+  const currentSel=select?select.value:'';
+  if(select){
+    const names=['Moi',...db.circle.members.map(m=>m.name)];
+    select.innerHTML=names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+    if(currentSel && names.includes(currentSel))select.value=currentSel;
+  }
+
+  let html='';
+  for(let j=1;j<=30;j++){
+    const entry=db.circle.juz[j]||{status:'free',assignee:''};
+    const cls=entry.status==='done'?'juz-slot done':(entry.status==='claimed'?'juz-slot claimed':'juz-slot');
+    const subText=entry.status==='done'
+      ?`Lu · ${esc(entry.assignee||'Moi')}`
+      :(entry.status==='claimed'?`Pris · ${esc(entry.assignee||'Moi')}`:'Libre');
+    html+=`<button type="button" class="${cls}" onclick="cycleJuz(${j})" title="Cliquer pour changer l’état du Juz ${j}">
+      <div>Juz ${j}</div>
+      <div class="muted" style="font-size:11px;margin-top:2px">${subText}</div>
+    </button>`;
+  }
+  grid.innerHTML=html;
+}
+
+function cycleJuz(j){
+  const assignee=document.getElementById('khatmaAssignee')?.value||'Moi';
+  const cur=db.circle.juz[j]||{status:'free',assignee:''};
+  if(cur.status==='free'){
+    db.circle.juz[j]={status:'claimed',assignee};
+  }else if(cur.status==='claimed'){
+    db.circle.juz[j]={status:'done',assignee:cur.assignee||assignee};
+  }else{
+    db.circle.juz[j]={status:'free',assignee:''};
+  }
+  save();
+  renderJuzGrid();
+}
+
+function resetKhatma(){
+  db.circle.juz={};
+  save();
+  renderJuzGrid();
+  toast('Khatma collective réinitialisée.');
+}
+
+function saveCircleMeta(){
+  db.circle.name=(document.getElementById('circleNameInput')?.value||'').trim()||'Mon Cercle d’étude';
+  db.circle.passage=(document.getElementById('circlePassageInput')?.value||'').trim();
+  db.circle.challenge=(document.getElementById('circleChallengeInput')?.value||'').trim()||'Lire avec traduction et noter une action concrète';
+  save();
+  toast('Cap du Cercle enregistré.');
+}
+
+document.getElementById('gemForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.currentTarget;
+  db.circle.gems.unshift({
+    id:Date.now(),
+    author:f.elements.author.value.trim(),
+    reference:f.elements.reference.value.trim(),
+    text:f.elements.text.value.trim(),
+    date:todayISO()
+  });
+  save();
+  f.reset();
+  renderGems();
+  toast('Pépite ajoutée au mur du Cercle.');
+});
+
+function removeGem(id){
+  db.circle.gems=db.circle.gems.filter(g=>g.id!==id);
+  save();
+  renderGems();
+  toast('Pépite retirée.');
+}
+
+function renderGems(){
+  const el=document.getElementById('circleGemList');
+  if(!el)return;
+  if(!db.circle.gems.length){
+    el.innerHTML='<p class="muted" style="margin-top:12px">Aucune pépite partagée pour le moment.</p>';
+    return;
+  }
+  el.innerHTML=db.circle.gems.map(g=>`<article class="entry">
+    <div class="entry-top">
+      <h4>${esc(g.author)} · ${esc(g.date)}</h4>
+      ${g.reference?`<span class="pill">${esc(g.reference)}</span>`:''}
+    </div>
+    <p>${esc(g.text)}</p>
+    <div class="entry-actions no-print">
+      <button type="button" class="danger sm" onclick="removeGem(${g.id})">Supprimer</button>
+    </div>
+  </article>`).join('');
+}
+
+function renderMembers(){
+  const el=document.getElementById('circleMemberList');
+  if(!el)return;
+  if(!db.circle.members.length){
+    el.innerHTML='<p class="muted" style="margin-top:12px">Aucun membre accepté pour l’instant. Ajoute un proche ou génère un lien d’invitation.</p>';
+    return;
+  }
+  el.innerHTML=db.circle.members.map(m=>{
+    const initials=m.name.split(/\s+/).map(p=>p[0]).join('').slice(0,2).toUpperCase()||'MC';
+    return `<div class="member-card">
+      <div class="member-meta">
+        <div class="avatar-badge">${esc(initials)}</div>
+        <div>
+          <strong>${esc(m.name)}</strong> <span class="pill ok">${esc(m.role)}</span>
+          <div class="muted">${esc(m.note||'Accès libre autonome')} · Accepté le ${esc(m.joinedAt||'')}</div>
+        </div>
+      </div>
+      <button type="button" class="danger sm no-print" onclick="removeCircleMember(${m.id})">Retirer</button>
+    </div>`;
+  }).join('');
+}
+
+function updateCircleStats(){
+  const members=db.circle.members||[];
+  const juzVals=Object.values(db.circle.juz||{});
+  const claimedOrDone=juzVals.filter(v=>v && (v.status==='claimed'||v.status==='done')).length;
+  const doneCount=juzVals.filter(v=>v && v.status==='done').length;
+
+  const setTxt=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
+  setTxt('circleMemberCount',members.length);
+  const inv=db.circle.invite;
+  const invValid=inv && inv.active && (!inv.expiresAt || Date.now()<=inv.expiresAt);
+  setTxt('circleActiveInviteSub',invValid?`Lien actif : ${inv.label}`:'Aucune invitation active');
+  setTxt('circleJuzCount',`${doneCount} / 30`);
+  setTxt('circleJuzDetail',`${claimedOrDone} attribués · ${doneCount} lus`);
+  setTxt('circleGemsCount',(db.circle.gems||[]).length);
+  setTxt('circleChallengeStatus',db.circle.name||'Mon Cercle');
+  setTxt('circleChallengeGoal',db.circle.challenge||'Constance douce');
+}
+
+
+/* ==================== INNOVATIONS E & F : BINÔMES & DÉFI MÉMORISATION ==================== */
+document.getElementById('buddyForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.currentTarget;
+  db.circle.buddies.unshift({
+    id:Date.now(),
+    personA:f.elements.personA.value.trim(),
+    personB:f.elements.personB.value.trim(),
+    passage:f.elements.passage.value.trim(),
+    cadence:f.elements.cadence.value.trim(),
+    doneCount:0
+  });
+  save();
+  f.reset();
+  renderBuddies();
+  toast('Binôme de révision ajouté.');
+});
+
+function stepBuddy(id){
+  const b=db.circle.buddies.find(x=>x.id===id);
+  if(!b)return;
+  b.doneCount=(Number(b.doneCount)||0)+1;
+  save();
+  renderBuddies();
+  toast(`Révision enregistrée pour le binôme (${b.doneCount}).`);
+}
+
+function removeBuddy(id){
+  db.circle.buddies=db.circle.buddies.filter(x=>x.id!==id);
+  save();
+  renderBuddies();
+  toast('Binôme retiré.');
+}
+
+function renderBuddies(){
+  const el=document.getElementById('circleBuddyList');
+  if(!el)return;
+  if(!db.circle.buddies.length){
+    el.innerHTML='<p class="muted" style="margin-top:12px">Aucun binôme de révision enregistré pour le moment.</p>';
+    return;
+  }
+  el.innerHTML=db.circle.buddies.map(b=>`<div class="buddy-card">
+    <div>
+      <strong>${esc(b.personA)} &amp; ${esc(b.personB)}</strong>
+      <span class="pill ok">${Number(b.doneCount)||0} révisions</span>
+      <div class="muted">Passage : ${esc(b.passage)}${b.cadence?' · '+esc(b.cadence):''}</div>
+    </div>
+    <div class="entry-actions no-print">
+      <button type="button" class="secondary sm" onclick="stepBuddy(${b.id})">+1 révision</button>
+      <button type="button" class="danger sm" onclick="removeBuddy(${b.id})">Supprimer</button>
+    </div>
+  </div>`).join('');
+}
+
+function saveMemChallenge(){
+  const p=(document.getElementById('memChallengePassage')?.value||'').trim();
+  const t=(document.getElementById('memChallengeTarget')?.value||'').trim();
+  db.circle.memChallenge.passage=p||'Extrait à mémoriser';
+  db.circle.memChallenge.target=t||'Objectif collectif';
+  save();
+  toast('Défi de mémorisation mis à jour.');
+}
+
+function addMemParticipant(){
+  const firstMember=db.circle.members[0]?db.circle.members[0].name:'Invité(e)';
+  const existingNames=new Set(db.circle.memChallenge.participants.map(x=>x.name));
+  let candidate=firstMember;
+  let n=2;
+  while(existingNames.has(candidate)){
+    candidate=`${firstMember} ${n++}`;
+  }
+  db.circle.memChallenge.participants.push({
+    id:Date.now()+Math.floor(Math.random()*99),
+    name:candidate,
+    done:false
+  });
+  save();
+  renderMemChallenge();
+  toast(`Participant « ${candidate} » ajouté au défi.`);
+}
+
+function toggleMemDone(pid,checked){
+  const item=db.circle.memChallenge.participants.find(x=>x.id===pid);
+  if(!item)return;
+  item.done=Boolean(checked);
+  save();
+  renderMemChallenge();
+}
+
+function renameMemParticipant(pid,val){
+  const item=db.circle.memChallenge.participants.find(x=>x.id===pid);
+  if(!item)return;
+  item.name=val.trim()||'Participant';
+  save();
+}
+
+function removeMemParticipant(pid){
+  db.circle.memChallenge.participants=db.circle.memChallenge.participants.filter(x=>x.id!==pid);
+  save();
+  renderMemChallenge();
+}
+
+function renderMemChallenge(){
+  const pIn=document.getElementById('memChallengePassage');
+  const tIn=document.getElementById('memChallengeTarget');
+  const listEl=document.getElementById('memParticipantsList');
+  if(!listEl)return;
+  const mc=db.circle.memChallenge;
+  if(pIn)pIn.value=mc.passage||'';
+  if(tIn)tIn.value=mc.target||'';
+
+  if(!mc.participants.length){
+    listEl.innerHTML='<p class="muted" style="margin:6px 0 0">Aucun participant dans le défi.</p>';
+    return;
+  }
+  listEl.innerHTML=mc.participants.map(pt=>`<div class="mem-check-row">
+    <label class="checkline" style="margin:0;flex:1 1 200px">
+      <input type="checkbox" ${pt.done?'checked':''} onchange="toggleMemDone(${pt.id},this.checked)">
+      <input type="text" value="${esc(pt.name)}" aria-label="Nom du participant" style="padding:5px 9px;max-width:220px" onchange="renameMemParticipant(${pt.id},this.value)">
+    </label>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="pill ${pt.done?'ok':''}">${pt.done?'Extrait validé':'En cours'}</span>
+      <button type="button" class="danger sm no-print" onclick="removeMemParticipant(${pt.id})">Retirer</button>
+    </div>
+  </div>`).join('');
+}
+
+
+/* ==================== MOTEUR D'AUTOMATISATION DU CERCLE ==================== */
+const autoWeeklyThemes=[
+  {passage:'Al-Fatiha (1–7) · Louange & Guidance',challenge:'Méditer chaque verset avant chaque prière quotidienne'},
+  {passage:'Al-Baqara (285–286) · Confiance & Sérénité',challenge:'Réciter les deux derniers versets chaque soir'},
+  {passage:'Al-Kahf (1–10) · Lumière du vendredi',challenge:'Lire le début de la sourate vendredi et noter un enseignement'},
+  {passage:'Ar-Rahman (1–13) · Gratitude',challenge:'Noter 3 bienfaits reconnus dans la journée'},
+  {passage:'Al-Mulk (1–15) · Souveraineté & Vigilance',challenge:'Écouter et réviser 5 versets avant de dormir'},
+  {passage:'Al-Hujurat (10–13) · Fraternité & Éthique',challenge:'Veiller à la bienveillance dans chaque échange'},
+  {passage:'Al-Asr (1–3) · Valeur du temps',challenge:'Consacrer 15 minutes sans distraction à la lecture'},
+  {passage:'Al-Ikhlas, Al-Falaq, An-Nas · Protection',challenge:'Réciter les trois sourates matin et soir avec présence'}
+];
+
+function getIsoWeekKey(){
+  const d=new Date();
+  const onejan=new Date(d.getFullYear(),0,1);
+  const week=Math.ceil((((d-onejan)/86400000)+onejan.getDay()+1)/7);
+  return `${d.getFullYear()}-W${week}`;
+}
+
+function toggleCircleAutoMode(){
+  db.circle.autoMode=!db.circle.autoMode;
+  save();
+  renderCircleTab();
+  toast(db.circle.autoMode?'Pilote automatique du Cercle activé.':'Pilote automatique mis en pause.');
+}
+
+function runCircleAutomation(manualTrigger=false){
+  if(!db.circle.autoMode && !manualTrigger)return;
+
+  // 1. Assurer que 'Moi' est toujours présent dans les membres
+  if(!db.circle.members.some(m=>m.name==='Moi')){
+    db.circle.members.unshift({
+      id:1,
+      name:'Moi',
+      role:'Organisateur · Auto',
+      note:'Synchronisé automatiquement',
+      viaLink:false,
+      joinedAt:todayISO()
+    });
+  }
+
+  const allNames=db.circle.members.map(m=>m.name);
+
+  // 2. Rotation automatique du passage & défi de la semaine (ou mise à jour depuis la dernière séance)
+  const weekKey=getIsoWeekKey();
+  const latestSession=db.sessions[0];
+  if(latestSession && latestSession.surah){
+    db.circle.passage=`${latestSession.surah}${latestSession.verses?' ('+latestSession.verses+')':''}`;
+    if(latestSession.action && latestSession.action.trim()){
+      db.circle.challenge=latestSession.action.trim();
+    }
+  }else if(db.circle.lastAutoWeek!==weekKey || !db.circle.passage){
+    const idx=Math.abs(weekKey.split('').reduce((a,c)=>a+c.charCodeAt(0),0))%autoWeeklyThemes.length;
+    db.circle.passage=autoWeeklyThemes[idx].passage;
+    db.circle.challenge=autoWeeklyThemes[idx].challenge;
+  }
+  db.circle.lastAutoWeek=weekKey;
+
+  // 3. Répartition automatique équitable des 30 Juz libres entre tous les membres actifs
+  if(allNames.length>0){
+    for(let j=1;j<=30;j++){
+      const cur=db.circle.juz[j];
+      if(!cur || cur.status==='free' || !cur.assignee){
+        const chosen=allNames[(j-1)%allNames.length];
+        db.circle.juz[j]={status:'claimed',assignee:chosen};
+      }
+    }
+  }
+
+  // 4. Synchroniser automatiquement l'avancement des Juz lus selon la progression des 114 sourates
+  const readSurahsCount=Object.values(db.surahs).filter(s=>s.read).length;
+  const autoDoneTarget=Math.min(30,Math.floor((readSurahsCount/114)*30));
+  if(autoDoneTarget>0){
+    for(let j=1;j<=autoDoneTarget;j++){
+      const cur=db.circle.juz[j]||{status:'claimed',assignee:allNames[0]||'Moi'};
+      if(cur.status!=='done'){
+        db.circle.juz[j]={status:'done',assignee:cur.assignee||allNames[0]||'Moi'};
+      }
+    }
+  }
+
+  // 5. Génération automatique des binômes dès qu'il y a au moins 2 membres
+  if(allNames.length>=2){
+    for(let i=0;i<allNames.length-1;i+=2){
+      const pA=allNames[i];
+      const pB=allNames[i+1];
+      const exists=db.circle.buddies.some(b=>(b.personA===pA && b.personB===pB)||(b.personA===pB && b.personB===pA));
+      if(!exists){
+        db.circle.buddies.unshift({
+          id:Date.now()+i,
+          personA:pA,
+          personB:pB,
+          passage:db.circle.passage||'Sourate Al-Mulk (1–15)',
+          cadence:'Synchronisation hebdomadaire automatique',
+          doneCount:0
+        });
+      }
+    }
+  }
+
+  // 6. Synchronisation automatique du défi de mémorisation avec le plan de mémorisation & les membres
+  const activeMemor=db.memor.find(m=>m.status==='En cours'||m.status==='À réviser')||db.memor[0];
+  if(activeMemor && activeMemor.reference){
+    db.circle.memChallenge.passage=activeMemor.reference;
+    db.circle.memChallenge.target=activeMemor.next?`Révision prévue le ${activeMemor.next}`:'Consolidation collective';
+  }
+  allNames.forEach((name,idx)=>{
+    if(!db.circle.memChallenge.participants.some(p=>p.name===name)){
+      db.circle.memChallenge.participants.push({
+        id:Date.now()+100+idx,
+        name,
+        done:false
+      });
+    }
+  });
+  if(activeMemor && activeMemor.status==='Acquis provisoirement'){
+    const mePt=db.circle.memChallenge.participants.find(p=>p.name==='Moi');
+    if(mePt)mePt.done=true;
+  }
+
+  // 7. Alimentation automatique du mur de pépites depuis les séances et invocations (sans doublon)
+  db.sessions.slice(0,5).forEach(s=>{
+    const gemText=(s.lessons||s.action||'').trim();
+    if(!gemText)return;
+    const autoKey='session-'+s.id;
+    if(!db.circle.gems.some(g=>g.autoKey===autoKey)){
+      db.circle.gems.unshift({
+        id:Date.now()+Math.floor(Math.random()*999),
+        autoKey,
+        author:'Moi (auto)',
+        reference:`${s.surah||'Séance'} ${s.verses||''}`.trim(),
+        text:gemText,
+        date:s.date||todayISO()
+      });
+    }
+  });
+  db.duas.slice(0,3).forEach(d=>{
+    const gemText=(d.meaning||'').trim();
+    if(!gemText)return;
+    const autoKey='dua-'+d.id;
+    if(!db.circle.gems.some(g=>g.autoKey===autoKey)){
+      db.circle.gems.unshift({
+        id:Date.now()+Math.floor(Math.random()*999),
+        autoKey,
+        author:'Moi (auto)',
+        reference:d.reference||d.kind||'Invocation',
+        text:gemText,
+        date:todayISO()
+      });
+    }
+  });
+
+  try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
+  if(manualTrigger){
+    renderCircleTab();
+    toast('Cycle automatique du Cercle synchronisé.');
+  }
+}
+
+function renderCircleTab(){
+  if(db.circle.autoMode){
+    runCircleAutomation(false);
+  }
+  const badge=document.getElementById('circleAutoBadge');
+  const sumEl=document.getElementById('circleAutoSummary');
+  const toggleBtn=document.getElementById('toggleAutoBtn');
+  if(badge){
+    badge.textContent=db.circle.autoMode?'Pilote automatique actif':'Pilote manuel';
+    badge.className=db.circle.autoMode?'pill ok':'pill warn';
+  }
+  if(sumEl){
+    sumEl.textContent=db.circle.autoMode
+      ?'Répartition des 30 Juz, défi hebdo, binômes et pépites synchronisés automatiquement avec ton journal.'
+      :'Automatisme en pause : tu peux éditer chaque élément manuellement.';
+  }
+  if(toggleBtn){
+    toggleBtn.textContent=db.circle.autoMode?'Pause automatisme':'Activer l’automatisme';
+  }
+  const nameIn=document.getElementById('circleNameInput');
+  const passIn=document.getElementById('circlePassageInput');
+  const chalIn=document.getElementById('circleChallengeInput');
+  if(nameIn)nameIn.value=db.circle.name||'';
+  if(passIn)passIn.value=db.circle.passage||'';
+  if(chalIn)chalIn.value=db.circle.challenge||'';
+  renderMembers();
+  renderJuzGrid();
+  renderGems();
+  renderBuddies();
+  renderMemChallenge();
+  updateCircleStats();
+}
+
+function exportCirclePack(){
+  const pack={
+    type:'journal-coranique-cercle-pack',
+    exportedAt:new Date().toISOString(),
+    circle:{
+      name:db.circle.name,
+      passage:db.circle.passage,
+      challenge:db.circle.challenge,
+      members:db.circle.members,
+      juz:db.circle.juz,
+      gems:db.circle.gems,
+      buddies:db.circle.buddies,
+      memChallenge:db.circle.memChallenge
+    }
+  };
+  const blob=new Blob([JSON.stringify(pack,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`cercle-partage-${todayISO()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Valise Cercle téléchargée (sans données personnelles).');
+}
+
+function importCirclePack(ev){
+  const f=ev.target.files[0];
+  if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const parsed=JSON.parse(r.result);
+      const inc=parsed.circle || parsed;
+      if(!inc || typeof inc!=='object')throw new Error('Format');
+      db.circle={
+        ...defaultCircle(),
+        ...db.circle,
+        name:inc.name || db.circle.name,
+        passage:inc.passage ?? db.circle.passage,
+        challenge:inc.challenge ?? db.circle.challenge,
+        members:Array.isArray(inc.members)?inc.members:db.circle.members,
+        juz:(inc.juz && typeof inc.juz==='object')?inc.juz:db.circle.juz,
+        gems:Array.isArray(inc.gems)?inc.gems:db.circle.gems,
+        buddies:Array.isArray(inc.buddies)?inc.buddies:db.circle.buddies,
+        memChallenge:(inc.memChallenge && typeof inc.memChallenge==='object')?{...db.circle.memChallenge,...inc.memChallenge}:db.circle.memChallenge
+      };
+      save();
+      renderCircleTab();
+      toast('Valise Cercle importée.');
+    }catch(e){
+      toast('Fichier de cercle invalide.');
+    }
+    ev.target.value='';
+  };
+  r.readAsText(f);
+}
+
+/* ==================== STATISTIQUES & RAPPELS ==================== */
+function computeStreakDays(){
+  const dates=new Set(db.sessions.map(s=>s.date).filter(Boolean));
+  if(!dates.size)return 0;
+  let streak=0;
+  const cursor=new Date();
+  if(!dates.has(todayISO())){
+    cursor.setDate(cursor.getDate()-1);
+  }
+  while(true){
+    const off=cursor.getTimezoneOffset();
+    const iso=new Date(cursor.getTime()-off*60000).toISOString().slice(0,10);
+    if(dates.has(iso)){
+      streak++;
+      cursor.setDate(cursor.getDate()-1);
+    }else{
+      break;
+    }
+  }
+  return streak;
+}
+
+function computeWeekMinutes(){
+  const now=new Date();
+  const weekAgo=new Date(now.getTime()-7*86400000);
+  return db.sessions.reduce((acc,s)=>{
+    if(!s.date)return acc;
+    const d=new Date(s.date+'T12:00:00');
+    if(d>=weekAgo)return acc+(Number(s.duration)||0);
+    return acc;
+  },0);
+}
+
+function pickRandomSpot(){
+  const pool=[];
+  db.duas.forEach(d=>pool.push(`<span class="pill">Invocation</span> <strong>${esc(d.reference||d.kind)}</strong>${d.arabic?`<div class="arabic-text" lang="ar" dir="rtl" style="margin-top:6px">${esc(d.arabic)}</div>`:''}<p style="margin:6px 0 0">${esc(d.meaning)}</p>`));
+  db.words.forEach(w=>pool.push(`<span class="pill">Vocabulaire</span> <strong>${esc(w.translit||w.reference||'Mot')}</strong> <span class="arabic-text" lang="ar" dir="rtl">${esc(w.arabic)}</span><p style="margin:6px 0 0">${esc(w.meaning)}</p>`));
+  db.sessions.forEach(s=>{
+    if(s.lessons||s.action)pool.push(`<span class="pill">Séance · ${esc(s.date||'')}</span> <strong>${esc(s.surah||'')} ${esc(s.verses||'')}</strong><p style="margin:6px 0 0">${esc(s.lessons||s.action)}</p>`);
+  });
+  const el=document.getElementById('dailySpot');
+  if(!pool.length){
+    el.innerHTML='<p class="muted" style="margin:0">Ajoute des invocations, des mots ou des séances pour faire apparaître ici un rappel personnel.</p>';
+    return;
+  }
+  el.innerHTML=pool[Math.floor(Math.random()*pool.length)];
+}
+
+function updateStats(){
+  const vals=Object.values(db.surahs);
+  const done=vals.filter(s=>s.read||s.understood||s.reviewed).length;
+  const rCount=vals.filter(s=>s.read).length;
+  const uCount=vals.filter(s=>s.understood).length;
+  const vCount=vals.filter(s=>s.reviewed).length;
+  const toRevise=db.memor.filter(m=>m.status==='À réviser').length;
+
+  document.getElementById('statSessions').textContent=db.sessions.length;
+  document.getElementById('statWeekTime').textContent=`${computeWeekMinutes()} min sur 7 jours`;
+  document.getElementById('statSurahs').textContent=`${done} / 114`;
+  document.getElementById('statSurahsDetail').textContent=`${rCount} lus · ${uCount} compris · ${vCount} révisés`;
+  document.getElementById('statWords').textContent=db.words.length;
+  document.getElementById('statDuas').textContent=`${db.duas.length} invocations · ${toRevise} à réviser`;
+  document.getElementById('statStreak').textContent=`${computeStreakDays()} j`;
+
+  const wGoal=db.settings.weeklyGoal;
+  document.getElementById('statWeeklyGoalSub').textContent=wGoal?`Rythme visé : ${wGoal} séances / sem.`:'Objectif hebdo : non défini';
+
+  const pct=Math.round(done/114*100);
+  document.getElementById('surahProgress').style.width=pct+'%';
+  document.getElementById('surahProgressText').textContent=`${pct} % des sourates ont au moins une étape cochée.`;
+}
+
+document.querySelectorAll('[data-setting]').forEach(el=>{
+  const k=el.id||el.name;
+  el.value=db.settings[k]||'';
+  el.addEventListener('input',()=>{
+    db.settings[k]=el.value;
+    save();
+  });
+});
+
+function exportData(){
+  const payload={exportedAt:new Date().toISOString(),version:2,data:db};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`sauvegarde-journal-coranique-${todayISO()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Sauvegarde JSON téléchargée.');
+}
+
+function importData(ev){
+  const f=ev.target.files[0];
+  if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const parsed=JSON.parse(r.result);
+      const incoming=parsed.data && typeof parsed.data==='object'?parsed.data:parsed;
+      if(typeof incoming!=='object' || Array.isArray(incoming))throw new Error('Format');
+      db=normalizeDb(incoming);
+      save();
+      document.querySelectorAll('[data-setting]').forEach(el=>{
+        const k=el.id||el.name;
+        el.value=db.settings[k]||'';
+      });
+      renderSurahs();
+      renderCircleTab();
+      pickRandomSpot();
+      toast('Sauvegarde importée avec succès.');
+    }catch(e){
+      toast('Fichier JSON invalide.');
+    }
+    ev.target.value='';
+  };
+  r.readAsText(f);
+}
+
+function clearAll(){
+  db=blank();
+  try{localStorage.removeItem(KEY);localStorage.removeItem(LEGACY_KEY)}catch(e){}
+  save();
+  document.querySelectorAll('[data-setting]').forEach(el=>{el.value=''});
+  renderSurahs();
+  renderCircleTab();
+  pickRandomSpot();
+  toast('Toutes les données locales ont été réinitialisées.');
+}
+
+resetDefaultDates();
+if(db.circle.autoMode){
+  isAutoRunning=true;
+  try{runCircleAutomation(false);}finally{isAutoRunning=false;}
+}
+updateStats();
+updateCircleStats();
+renderSurahs();
+pickRandomSpot();
+checkIncomingInviteHash();
+</script>
+</body>
+</html>
